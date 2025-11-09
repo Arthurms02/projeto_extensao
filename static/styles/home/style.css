@@ -1,0 +1,41 @@
+/* Importa a fonte do Google */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Sobrescreve as variáveis de cor e fonte do Bootstrap */
+:root {
+    /* Esta é a forma "correta" de customizar o Bootstrap.
+       Trocamos a cor primária padrão pela cor do nosso design. */
+    --bs-primary: #3A7CA5;
+    --bs-primary-rgb: 58, 124, 165; /* Necessário para opacidades */
+    --bs-font-sans-serif: 'Poppins', sans-serif;
+}
+
+/* Criamos uma nova classe para o botão escuro, pois não há uma padrão */
+.btn-dark-blue {
+    background-color: #2F6690;
+    color: white;
+}
+.btn-dark-blue:hover {
+    background-color: #244f6e;
+    color: white;
+}
+
+
+.hero-image-area {
+    background-image: url('/static/assents/img-home02.png');
+    background-repeat: no-repeat;
+    background-size: 700px 100%;
+    background-position: center;
+    min-height: 400px;
+}
+
+/* Ajustes finos nos títulos dos cards para corresponder ao design */
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Ajuste no link do card */
+.card a {
+    color: var(--bs-primary);
+}

@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia de Endemias - ConectaUBS</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts (Poppins, como no outro arquivo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles/formulario/formulario.css' %}">
+</head>
+<body>
+
+    <!-- Header Simples -->
+    <nav class="navbar bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-plus-circle"></i>
+                ConectaUBS
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo do Formulário -->
+    <div class="container">
+        <div class="main-container">
+            <div class="row">
+                <!-- Coluna Principal do Formulário -->
+                <div class="col-lg-8">
+                    <h2>Denuncia de Endemias</h2>
+                    
+                    <form method="POST" enctype="multipart/form-data" id="form-denuncia">
+                        <!-- Token de segurança OBRIGATÓRIO do Django -->
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome:</label>
+                            <input type="text" class="form-control" id="nome" name="nome">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="endereco" class="form-label">Endereço:</label>
+                            <input type="text" class="form-control" id="endereco" name="endereco">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Fotos:</label>
+                            <!-- Input de arquivo real (escondido) -->
+                            <input type="file" id="fotos" name="fotos" multiple accept="image/*">
+                            
+                            <!-- Caixa customizada que ativa o input de arquivo -->
+                            <label for="fotos" class="file-upload-box">
+                                <i class="fas fa-upload upload-icon"></i>
+                                <span class="upload-text" id="file-upload-text">Enviar imagens</span>
+                            </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="complemento" class="form-label">Complemento:</label>
+                            <textarea class="form-control" id="complemento" name="complemento" rows="5"></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-denunciar btn-lg">Denunciar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Coluna Lateral (Feedback) -->
+                <div class="col-lg-4 mt-4 mt-lg-0">
+                    <div class="sidebar-box">
+                        <h4>Receba feedback da denuncia</h4>
+                        
+                        <form method="POST" id="form-feedback">
+                            <!-- Token de segurança OBRIGATÓRIO do Django -->
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email:</label>
+                                <input type="email" class="form-control" id="email" name="email">
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script para mostrar o nome dos arquivos selecionados -->
+    <!-- <script>
+        document.getElementById('fotos').addEventListener('change', function() {
+            var fileUploadText = document.getElementById('file-upload-text');
+            if (this.files.length > 0) {
+                if (this.files.length === 1) {
+                    fileUploadText.textContent = this.files[0].name;
+                } else {
+                    fileUploadText.textContent = this.files.length + ' arquivos selecionados';
+                }
+            } else {
+                fileUploadText.textContent = 'Enviar imagens';
+            }
+        });
+    </script> -->
+</body>
+</html>

@@ -1,0 +1,81 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #3FA9F5;
+    /* Azul de fundo da imagem */
+    color: #343a40;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c5a8b !important;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    color: #3FA9F5;
+}
+
+.main-container {
+    background-color: #f8f9fa;
+    /* Cor de fundo do card principal */
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-box {
+    background-color: #e9ecef;
+    /* Cor do card lateral */
+    border-radius: 12px;
+    padding: 1.5rem;
+    height: 100%;
+}
+
+/* Estilização customizada para o input de arquivo */
+.file-upload-box {
+    border: 2px dashed #adb5bd;
+    border-radius: 8px;
+    padding: 2.5rem;
+    text-align: center;
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.2s ease;
+}
+
+.file-upload-box:hover {
+    background-color: #f8f9fa;
+}
+
+.file-upload-box .upload-icon {
+    font-size: 2.5rem;
+    color: #6c757d;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.file-upload-box .upload-text {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Esconde o input de arquivo original */
+#fotos {
+    display: none;
+}
+
+.btn-denunciar {
+    background-color: #e2e6ea;
+    border: none;
+    color: #343a40;
+    font-weight: 600;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.btn-denunciar:hover {
+    background-color: #ced4da;
+    color: #343a40;
+}
