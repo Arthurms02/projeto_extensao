@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
+    {% include 'partials/chat.html' %}
     <header class="py-3 border-bottom">
         <div class="container">
             <img src="{% static 'assents/Logo_projeto.png' %}" alt="Logo ConectaUBS" style="width: 180px;">
@@ -52,7 +52,7 @@
                             <div class="card-body">
                                 <h3 class="card-title">Alerta para medicamentos</h3>
                                 <p class="card-text">Recebimento de medicamentos para diabetes</p>
-                                <a href="{% url 'perfil' %}" class="fw-bold text-decoration-none">Saiba mais...</a>
+                                <a href="#" class="fw-bold text-decoration-none">Saiba mais...</a>
                             </div>
                         </div>
                     </div>

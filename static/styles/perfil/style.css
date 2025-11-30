@@ -12,7 +12,7 @@ body {
 }
 
 .header-background {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://placehold.co/1920x400/cccccc/cccccc?text=+');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/media/ubs_fotos/winxp.png');
     background-size: cover;
     background-position: center;
     height: 400px;
@@ -93,9 +93,18 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
     height: 120px;
     background-color: var(--light-gray);
     transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card p {
+    margin-top: 10px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--dark-text);
 }
 
 .service-card:hover {
